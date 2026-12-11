@@ -1,5 +1,5 @@
 {
-  "name": "goutu",
+  "name": "goutu-ai",
   "version": "1.0.0",
   "description": "CLI, stdio MCP server, and TypeScript toolkit for GouTu AI (构图AI) — build, validate, auto-repair, and preview hand-drawn Excalidraw technical diagrams across 12 diagram skills offline.",
   "type": "module",
@@ -44,6 +44,7 @@
     }
   },
   "bin": {
+    "goutu-ai": "dist/cli.js",
     "goutu": "dist/cli.js"
   },
   "files": [

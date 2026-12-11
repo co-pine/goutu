@@ -29,7 +29,7 @@ function readInput(filePath?: string): string {
 }
 
 function printHelp(): void {
-  process.stdout.write(`goutu v${PACKAGE_VERSION} — 构图AI (GouTu AI) Excalidraw CLI / MCP 工具包
+  process.stdout.write(`goutu-ai v${PACKAGE_VERSION} — 构图AI (GouTu AI) Excalidraw CLI / MCP 工具包
 官网: ${GOUTU_URLS.home}
 在线 AI 画布: ${GOUTU_URLS.draw}
 12 种绘图技能: ${GOUTU_URLS.skills}
@@ -68,12 +68,12 @@ function printHelp(): void {
   mcp                       启动本地 Stdio MCP Server（供 Claude Code / Cursor / Codex 等接入）
 
 示例:
-  npx -y goutu skills
-  npx -y goutu prompt --skill architecture
-  npx -y goutu build raw-elements.json --fix -o arch.excalidraw
-  npx -y goutu validate arch.excalidraw
-  npx -y goutu svg arch.excalidraw -o arch.svg
-  npx -y goutu link --skill sequence-diagram --prompt "画一个用户登录时序图"
+  npx -y goutu-ai skills
+  npx -y goutu-ai prompt --skill architecture
+  npx -y goutu-ai build raw-elements.json --fix -o arch.excalidraw
+  npx -y goutu-ai validate arch.excalidraw
+  npx -y goutu-ai svg arch.excalidraw -o arch.svg
+  npx -y goutu-ai link --skill sequence-diagram --prompt "画一个用户登录时序图"
 `);
 }
 

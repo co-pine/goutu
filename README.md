@@ -1,6 +1,6 @@
-# goutu (构图AI Excalidraw CLI · Stdio MCP Server · Toolkit)
+# goutu-ai (构图AI Excalidraw CLI · Stdio MCP Server · Toolkit)
 
-[![npm version](https://img.shields.io/npm/v/goutu?style=flat-square&color=1971C2)](https://www.npmjs.com/package/goutu)
+[![npm version](https://img.shields.io/npm/v/goutu-ai?style=flat-square&color=1971C2)](https://www.npmjs.com/package/goutu-ai)
 [![Website](https://img.shields.io/badge/Website-draw.lzkz.top-2F9E44?style=flat-square)](https://draw.lzkz.top)
 [![Online Editor](https://img.shields.io/badge/Online_Editor-GouTu_AI-6741D9?style=flat-square)](https://draw.lzkz.top/draw)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-co--pine%2Fgoutu--skills-F08C00?style=flat-square)](https://github.com/co-pine/goutu-skills)
@@ -18,7 +18,7 @@ Zero-dependency CLI, stdio MCP server, and TypeScript toolkit for **[GouTu AI (�
 - **LLM Stream Parser & `.excalidraw` Builder (`goutu build`)**: Converts raw LLM outputs (JSON lines, mixed prose, `<think>...</think>` reasoning blocks, or simplified element arrays) into valid Excalidraw v2 `.excalidraw` files with all required schema fields populated.
 - **Auto-Repair & Linter (`goutu build --fix` / `goutu validate`)**: Automatically detects and fixes the #1 LLM Excalidraw bug — broken bidirectional `containerId` ↔ `boundElements` text bindings that make labels invisible — plus non-zero arrow origins (`points[0] !== [0, 0]`), stale connector dimensions, duplicate IDs, and monotonous single-line layouts.
 - **Zero-Dependency SVG Preview (`goutu svg`)**: Quickly render `.excalidraw` files into standalone `.svg` previews for Markdown docs or CI checks.
-- **Stdio MCP Server (`npx -y goutu mcp`)**: Plug straight into Claude Code, Cursor, Codex, Windsurf, OpenClaw, Antigravity, or Claude Desktop with zero API keys or login.
+- **Stdio MCP Server (`npx -y goutu-ai mcp`)**: Plug straight into Claude Code, Cursor, Codex, Windsurf, OpenClaw, Antigravity, or Claude Desktop with zero API keys or login.
 
 ---
 
@@ -28,42 +28,42 @@ Run directly via `npx` (zero runtime dependencies, Node >= 18):
 
 ```bash
 # 1. List all 12 built-in diagram skills
-npx -y goutu skills
+npx -y goutu-ai skills
 
 # 2. Get the Excalidraw system prompt + layout rules for a diagram type
-npx -y goutu prompt --skill architecture
+npx -y goutu-ai prompt --skill architecture
 
 # 3. Build & auto-repair raw element JSON into a valid .excalidraw file
-npx -y goutu build raw-elements.json --fix -o docs/architecture.excalidraw
+npx -y goutu-ai build raw-elements.json --fix -o docs/architecture.excalidraw
 
 # 4. Validate an existing .excalidraw file
-npx -y goutu validate docs/architecture.excalidraw
+npx -y goutu-ai validate docs/architecture.excalidraw
 
 # 5. Export a lightweight standalone SVG preview
-npx -y goutu svg docs/architecture.excalidraw -o docs/architecture.svg
+npx -y goutu-ai svg docs/architecture.excalidraw -o docs/architecture.svg
 
 # 6. Generate a pre-filled online editor link for GouTu AI
-npx -y goutu link --skill sequence-diagram --prompt "画一个用户登录时序图"
+npx -y goutu-ai link --skill sequence-diagram --prompt "画一个用户登录时序图"
 ```
 
 Or install globally:
 
 ```bash
-npm install -g goutu
+npm install -g goutu-ai
 ```
 
 ---
 
 ## Local Stdio MCP Server
 
-Add `goutu` to your MCP client (`claude_desktop_config.json`, Cursor MCP settings, Codex, etc.):
+Add `goutu-ai` to your MCP client (`claude_desktop_config.json`, Cursor MCP settings, Codex, etc.):
 
 ```json
 {
   "mcpServers": {
-    "goutu": {
+    "goutu-ai": {
       "command": "npx",
-      "args": ["-y", "goutu", "mcp"]
+      "args": ["-y", "goutu-ai", "mcp"]
     }
   }
 }
@@ -91,7 +91,7 @@ import {
   ExcalidrawStreamParser,
   renderExcalidrawSvg,
   validateExcalidraw,
-} from "goutu";
+} from "goutu-ai";
 
 // 1. Assemble system prompt for an architecture diagram
 const systemPrompt = buildDiagramPrompt({ skillId: "architecture" });

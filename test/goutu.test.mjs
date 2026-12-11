@@ -106,7 +106,7 @@ test("renderExcalidrawSvg produces valid standalone SVG with shapes, arrows, and
 
 test("MCP stdio handler responds to initialize, tools/list, and tools/call offline", async () => {
   const init = await handleMcpRequest({ jsonrpc: "2.0", id: 1, method: "initialize" });
-  assert.equal(init.result.serverInfo.name, "goutu");
+  assert.equal(init.result.serverInfo.name, "goutu-ai");
 
   const list = await handleMcpRequest({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const tools = list.result.tools;
